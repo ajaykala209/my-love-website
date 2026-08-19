@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something For You ❤️</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#080612;color:#fff;overflow-x:hidden}
+section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px;position:relative}
+.card{width:min(700px,94vw);padding:32px 24px;border:1px solid #ffffff20;border-radius:28px;background:#ffffff0d;backdrop-filter:blur(14px);box-shadow:0 20px 70px #0008;text-align:center}
+h1{font-size:clamp(34px,8vw,64px);margin:0 0 14px}
+h2{font-size:clamp(28px,6vw,44px);margin:0 0 16px}
+p{font-size:18px;line-height:1.7;color:#e9e4ef}
+button{border:0;border-radius:999px;padding:14px 24px;font-size:16px;font-weight:700;cursor:pointer;background:#fff;color:#17111d;margin:8px;transition:.25s}
+button:hover{transform:translateY(-3px) scale(1.02)}
+.pink{background:#ff6fae;color:white}
+.hidden{display:none}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 20% 20%,#7d315d55,transparent 35%),radial-gradient(circle at 80% 70%,#44307a66,transparent 40%),#080612}
+.star{position:fixed;width:2px;height:2px;background:white;border-radius:50%;opacity:.7;z-index:-1}
+.heart{position:fixed;pointer-events:none;animation:float 3s linear forwards;font-size:24px}
+@keyframes float{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-100vh) rotate(25deg) scale(1.2);opacity:0}}
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.reason{min-height:110px;border:1px solid #ffffff1c;border-radius:20px;padding:18px;background:#ffffff09;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
+.reason span{display:none;color:#ffd6e7;font-weight:500;line-height:1.5}
+.reason.open b{display:none}.reason.open span{display:block}
+.timeline{display:grid;gap:12px;text-align:left;margin-top:22px}
+.item{padding:18px;border-left:3px solid #ff6fae;background:#ffffff08;border-radius:0 18px 18px 0}
+.item b{color:#ff9ac3}
+#gameArea{height:330px;position:relative;overflow:hidden;border:1px solid #ffffff18;border-radius:22px;background:#0003;margin-top:18px}
+.catch{position:absolute;font-size:34px;cursor:pointer;user-select:none}
+.big{font-size:70px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.small{font-size:14px;color:#bdb5c7}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<script>
+for(let i=0;i<90;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.opacity=Math.random();document.body.appendChild(s)}
+function hearts(n=18){for(let i=0;i<n;i++){let h=document.createElement('div');h.className='heart';h.textContent=['❤️','💗','💖','💕'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.bottom='-30px';h.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),4500)}}
+function go(id){document.getElementById(id).scrollIntoView()}
+function unlock(){
+ const v=document.getElementById('name').value.trim().toLowerCase();
+ const secret='yourname'; // CHANGE THIS to her name
+ if(v===secret){document.getElementById('entry').classList.add('hidden');document.getElementById('main').classList.remove('hidden');hearts(30)}
+ else document.getElementById('msg').textContent='Hmm… try your name exactly 👀❤️';
+}
+let score=0;
+function spawnHeart(){
+ const a=document.createElement('div');a.className='catch';a.textContent='❤️';
+ a.style.left=Math.random()*88+'%';a.style.top=Math.random()*82+'%';
+ a.onclick=()=>{score++;document.getElementById('score').textContent=score;a.remove();if(score>=10){document.getElementById('win').classList.remove('hidden');hearts(35)}};
+ document.getElementById('gameArea').appendChild(a);
+ setTimeout(()=>a.remove(),1800);
+}
+setInterval(()=>{if(!document.getElementById('main').classList.contains('hidden')&&score<10)spawnHeart()},900);
+</script>
+
+<section id="entry">
+<div class="card">
+<div class="big">💌</div>
+<h1>A Little Something For You</h1>
+<p>I made this tiny corner of the internet just for one very special person.</p>
+<input id="name" placeholder="Enter your name..." style="padding:15px 18px;border-radius:999px;border:1px solid #ffffff30;background:#fff;color:#222;width:min(340px,90%);font-size:16px">
+<br><button class="pink" onclick="unlock()">Open My Surprise ✨</button>
+<p id="msg" class="small"></p>
+<p class="small">Tip: edit the secret name inside the HTML before sharing.</p>
+</div>
+</section>
+
+<main id="main" class="hidden">
+<section>
+<div class="card">
+<div class="big">❤️</div>
+<h2>Hey, you.</h2>
+<p>Out of all the people in the world, somehow you became one of the most important parts of my little world.</p>
+<button class="pink" onclick="go('reasons')">Keep going →</button>
+</div>
+</section>
+
+<section id="reasons">
+<div class="card">
+<h2>Reasons I adore you 💗</h2>
+<p>Tap each card. I hid something inside.</p>
+<div class="reasons">
+<div class="reason"><b>01 ✨</b><span>You make even normal days feel a little more special.</span></div>
+<div class="reason"><b>02 🌙</b><span>Your presence has a way of making everything feel lighter.</span></div>
+<div class="reason"><b>03 🫶</b><span>I love the little things about you that you probably don't even notice.</span></div>
+<div class="reason"><b>04 💌</b><span>And honestly… I'm just really happy that you're you.</span></div>
+</div>
+<button class="pink" onclick="go('timeline')">Our little story →</button>
+</div>
+</section>
+
+<section id="timeline">
+<div class="card">
+<h2>Our little story 🕰️</h2>
+<div class="timeline">
+<div class="item"><b>The beginning</b><br>Put your first special memory here.</div>
+<div class="item"><b>That one moment</b><br>Replace this with your favourite memory together.</div>
+<div class="item"><b>Today</b><br>Still here. Still choosing you. ❤️</div>
+</div>
+<button class="pink" onclick="go('game')">One tiny game →</button>
+</div>
+</section>
+
+<section id="game">
+<div class="card">
+<h2>Catch my heart ❤️</h2>
+<p>Catch 10 hearts before they disappear!</p>
+<p><b>Score: <span id="score">0</span>/10</b></p>
+<div id="gameArea"></div>
+<div id="win" class="hidden">
+<h2>Okay… you caught it. 😭❤️</h2>
+<p>Maybe that's exactly what I wanted.</p>
+<button class="pink" onclick="go('final')">One last thing…</button>
+</div>
+</div>
+</section>
+
+<section id="final">
+<div class="card">
+<div class="big">💖</div>
+<h2>One last thing…</h2>
+<p>I could write a hundred pages and still not explain everything I feel.</p>
+<p><b>I'm really lucky to have you.</b></p>
+<p>Thank you for being you. ❤️</p>
+<p style="font-family:cursive;font-size:32px">— Your favourite person 😌</p>
+<button class="pink" onclick="hearts(60)">Tap for one last surprise ✨</button>
+</div>
+</section>
+</main>
+
+<script>
+document.querySelectorAll('.reason').forEach(x=>x.onclick=()=>x.classList.toggle('open'));
+</script>
+</body>
+</html>
